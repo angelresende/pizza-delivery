@@ -1,0 +1,31 @@
+services:
+  # Serviço da Aplicação FastAPI (Backend)
+  app:
+    build: .
+    container_name: fastapi_pizza_delivery
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: mysql+pymysql://app_user:app_password@db:3306/pizza_delivery
+
+  # Serviço do Banco de Dados MySQL
+  db:
+    image: mysql:8.0
+    container_name: mysql_pizza_delivery
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: pizza_delivery
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+
+volumes:
+  mysql_data:
